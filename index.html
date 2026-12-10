@@ -3,310 +3,374 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Puente — Muestra en Vivo y Video Anual</title>
+  <title>El Puente — Proyección en Vivo y Video Anual</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --texto: #f8fafc;
-      --acento: #f6b93b;
-      --primario: #1f6f78;
-      --borde: #334155;
+      --fondo: #07090e;
+      --superficie: #111622;
+      --superficie-2: #192133;
+      --texto: #f4f6fb;
+      --muted: #9aa5b8;
+      --dorado: #f5b700;
+      --borde: rgba(255, 255, 255, 0.12);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--texto);
       min-height: 100vh;
+      background: radial-gradient(circle at top, #141c2f 0%, var(--fondo) 65%);
+      color: var(--texto);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
-    header {
-      background: #0b1220;
-      border-bottom: 3px solid var(--acento);
-      padding: 14px 18px;
+    .barra-superior {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(7, 9, 14, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borde);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .marca {
+      display: flex;
       align-items: center;
       gap: 10px;
     }
-    h1 { margin: 0; font-size: 1.25rem; }
-    .nav-modos { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, input, label { font: inherit; }
-    button {
-      cursor: pointer;
-      border: 0;
-      border-radius: 8px;
-      padding: 8px 14px;
+    .punto-vivo {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dorado);
+      box-shadow: 0 0 12px var(--dorado);
+    }
+    .titulo-app {
+      margin: 0;
+      font-size: 1rem;
       font-weight: 700;
-      background: var(--acento);
-      color: #0f172a;
+      letter-spacing: 0.02em;
     }
-    button.sec {
-      background: var(--panel);
-      color: var(--texto);
-      border: 1px solid var(--borde);
+    .subtitulo-app {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
-    button.activo {
-      background: var(--primario);
-      color: #fff;
-    }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 18px; }
-    .vista { display: none; }
-    .vista.activa { display: block; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .form-grid { display: grid; gap: 10px; max-width: 520px; }
-    input[type="text"], input[type="file"] {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      background: #0f172a;
-      color: var(--texto);
-    }
-    .escenario-proyeccion {
-      position: relative;
-      background: #050811;
-      border: 1px solid var(--borde);
-      border-radius: 16px;
-      overflow: hidden;
-      min-height: 62vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-    .escenario-proyeccion img.foto-muestra {
-      max-width: 100%;
-      max-height: 56vh;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-    .epigrafe {
-      margin-top: 10px;
-      font-size: 1.05rem;
-      text-align: center;
-      color: #e2e8f0;
-    }
-    .sello-agua {
-      position: absolute;
-      left: 18px;
-      bottom: 18px;
-      z-index: 20;
-      pointer-events: none;
-      opacity: 0.72;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 6px 10px;
-      border-radius: 10px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-      max-width: 180px;
-      max-height: 85px;
-      object-fit: contain;
-      display: none;
-    }
-    .escenario-proyeccion:fullscreen .sello-agua,
-    .escenario-proyeccion:-webkit-full-screen .sello-agua {
-      max-width: 220px;
-      max-height: 105px;
-      left: 24px;
-      bottom: 24px;
-    }
-    .controles-proyector {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+    }
+    button, input, label { font: inherit; }
+    .tab-btn {
+      background: var(--superficie);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.activa {
+      background: var(--dorado);
+      color: #090c12;
+      border-color: var(--dorado);
+    }
+    .contenedor {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .panel { display: none; }
+    .panel.activo { display: block; }
+
+    /* ESCENARIO DE PROYECCIÓN */
+    .marco-proyeccion {
+      position: relative;
+      width: 100%;
+      min-height: 68vh;
+      background: #030407;
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .marco-proyeccion img.foto-activa {
+      max-width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .pie-foto {
+      margin-top: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(17, 22, 34, 0.85);
+      border: 1px solid var(--borde);
+      font-size: 0.95rem;
+      color: var(--texto);
+    }
+    .pie-foto:empty { display: none; }
+
+    /* SELLO DE AGUA ABAJO A LA IZQUIERDA */
+    .sello-puente {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      z-index: 25;
+      pointer-events: none;
+      max-width: 170px;
+      max-height: 78px;
+      object-fit: contain;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      opacity: 0.72;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+    .marco-proyeccion:fullscreen .sello-puente,
+    .marco-proyeccion:-webkit-full-screen .sello-puente {
+      left: 28px;
+      bottom: 28px;
+      max-width: 210px;
+      max-height: 96px;
+    }
+
+    .controles-barra {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-accion {
+      background: var(--dorado);
+      color: #090c12;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secundario {
+      background: var(--superficie-2);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* TARJETAS DE SUBIDA Y VIDEO */
+    .tarjeta {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 22px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .tarjeta.ancha { max-width: 100%; }
+    .tarjeta h2 { margin: 0 0 8px; font-size: 1.3rem; }
+    .texto-ayuda { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; }
+    .campo { margin-bottom: 14px; }
+    .campo label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 600; }
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: var(--fondo);
+      color: var(--texto);
     }
     video {
       width: 100%;
-      max-height: 62vh;
+      max-height: 60vh;
       border-radius: 12px;
       background: #000;
       display: block;
     }
-    .aviso { font-size: 0.88rem; color: #94a3b8; margin-top: 8px; }
+    .estado-msg { margin-top: 12px; font-size: 0.9rem; color: var(--dorado); }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Centro Cultural El Puente — Muestra en Vivo</h1>
+  <header class="barra-superior">
+    <div class="marca">
+      <span class="punto-vivo" aria-hidden="true"></span>
+      <div>
+        <p class="titulo-app">Centro Cultural El Puente</p>
+        <p class="subtitulo-app">Cierre de año · Infancias en vivo</p>
+      </div>
     </div>
-    <nav class="nav-modos" aria-label="Modos de la aplicación">
-      <button type="button" class="activo" data-vista="carrusel">Carrusel (Proyector)</button>
-      <button type="button" class="sec" data-vista="subir">Subir foto (QR)</button>
-      <button type="button" class="sec" data-vista="video">Video del año</button>
+    <nav class="tabs" aria-label="Secciones">
+      <button type="button" class="tab-btn activa" data-panel="proyeccion">Carrusel (Proyector)</button>
+      <button type="button" class="tab-btn" data-panel="subir">Subir foto (QR)</button>
+      <button type="button" class="tab-btn" data-panel="video">Video recopilación</button>
     </nav>
   </header>
 
-  <main class="wrap">
-    <!-- VISTA 1: CARRUSEL PARA PROYECTOR -->
-    <section id="vista-carrusel" class="vista activa">
-      <div id="escenario-carrusel" class="escenario-proyeccion">
-        <img id="foto-actual" class="foto-muestra" src="" alt="Foto de la muestra" style="display:none;" />
-        <p id="estado-vacio" class="aviso">Todavía no hay fotos cargadas. Usá "Subir foto (QR)" o agregá imágenes de prueba.</p>
-        <div id="epigrafe-actual" class="epigrafe"></div>
-        <img class="sello-agua logo-el-puente" src="" alt="Logo Centro Cultural El Puente" />
+  <main class="contenedor">
+    <!-- CARRUSEL PARA PROYECTOR -->
+    <section id="panel-proyeccion" class="panel activo">
+      <div id="marco-carrusel" class="marco-proyeccion">
+        <img id="img-proyeccion" class="foto-activa" src="" alt="Foto proyectada" style="display:none;" />
+        <p id="msg-vacio" class="texto-ayuda" style="margin:0;">Aún no hay fotos cargadas. Escaneá el QR o usá "Subir foto (QR)".</p>
+        <div id="pie-proyeccion" class="pie-foto"></div>
+        <img class="sello-puente logo-el-puente" src="" alt="Sello de agua Centro Cultural El Puente" />
       </div>
-      <div class="controles-proyector">
-        <button type="button" id="btn-anterior" class="sec">Anterior</button>
-        <button type="button" id="btn-siguiente" class="sec">Siguiente</button>
-        <button type="button" id="btn-pausa-carrusel">Pausar carrusel</button>
-        <button type="button" id="btn-fullscreen-carrusel" class="sec">Pantalla completa</button>
+      <div class="controles-barra">
+        <button type="button" id="btn-prev" class="btn-secundario">Anterior</button>
+        <button type="button" id="btn-next" class="btn-secundario">Siguiente</button>
+        <button type="button" id="btn-toggle-auto" class="btn-accion">Pausar carrusel</button>
+        <button type="button" id="btn-fs-carrusel" class="btn-secundario">Pantalla completa</button>
       </div>
-      <p class="aviso">Consejo para el proyector: conectá la compu por Wi-Fi, dejá esta pestaña abierta y en el momento del video tocá "Video del año".</p>
     </section>
 
-    <!-- VISTA 2: SUBIR FOTO DESDE CELULAR (QR) -->
-    <section id="vista-subir" class="vista">
-      <div class="card">
-        <h2>Compartí una foto de la muestra</h2>
-        <form id="form-foto" class="form-grid">
-          <input id="autor-foto" type="text" placeholder="Tu nombre, familia o taller" maxlength="60" required />
-          <input id="archivo-foto" type="file" accept="image/*" capture="environment" required />
-          <button type="submit">Enviar foto a la muestra</button>
+    <!-- SUBIR FOTO DESDE CELULAR (QR) -->
+    <section id="panel-subir" class="panel">
+      <div class="tarjeta">
+        <h2>Sumá tu foto a la muestra</h2>
+        <p class="texto-ayuda">Elegí una imagen o sacá una foto desde tu celular y contanos de qué taller o familia sos.</p>
+        <form id="form-subir-foto">
+          <div class="campo">
+            <label for="nombre-visitante">Nombre, familia o taller</label>
+            <input id="nombre-visitante" type="text" placeholder="Ej: Taller de Plástica — Familia de Lucía" maxlength="70" required />
+          </div>
+          <div class="campo">
+            <label for="foto-visitante">Seleccionar foto</label>
+            <input id="foto-visitante" type="file" accept="image/*" capture="environment" required />
+          </div>
+          <button type="submit" class="btn-accion">Enviar a la proyección</button>
         </form>
-        <p id="mensaje-subida" class="aviso"></p>
+        <p id="msg-subir" class="estado-msg"></p>
       </div>
     </section>
 
-    <!-- VISTA 3: VIDEO RECOPILACIÓN DE TODO EL AÑO -->
-    <section id="vista-video" class="vista">
-      <div class="card">
-        <h2>Recopilación del año — Talleres de las infancias</h2>
-        <div id="escenario-video" class="escenario-proyeccion" style="min-height: 55vh;">
-          <video id="video-anual" controls playsinline></video>
-          <img class="sello-agua logo-el-puente" src="" alt="Logo Centro Cultural El Puente" />
+    <!-- VIDEO RECOPILACIÓN DEL AÑO -->
+    <section id="panel-video" class="panel">
+      <div class="tarjeta ancha">
+        <h2>Recopilación de todo el año</h2>
+        <p class="texto-ayuda">Cargá el archivo de video desde la computadora del proyector para proyectarlo en el momento de la muestra.</p>
+        <div id="marco-video" class="marco-proyeccion" style="min-height: 54vh;">
+          <video id="reproductor-anual" controls playsinline></video>
+          <img class="sello-puente logo-el-puente" src="" alt="Sello de agua Centro Cultural El Puente" />
         </div>
-        <div class="controles-proyector">
-          <label class="aviso" for="archivo-video">Cargar video desde esta computadora (.mp4 / .webm):</label>
-          <input id="archivo-video" type="file" accept="video/*" style="max-width:340px;" />
-          <button type="button" id="btn-fullscreen-video" class="sec">Pantalla completa</button>
+        <div class="controles-barra">
+          <input id="input-video-anual" type="file" accept="video/*" style="max-width: 360px;" />
+          <button type="button" id="btn-fs-video" class="btn-secundario">Pantalla completa</button>
         </div>
-        <p class="aviso">Tip en vivo: tener el video descargado en la computadora del proyector evita cortes por Wi-Fi durante la proyección.</p>
       </div>
     </section>
   </main>
 
   <script>
-    // Subí "centro cultural el puente (1).jpg" a la raíz del repo o pegá aquí un data:image/jpeg;base64,...
     const LOGO_URL = "centro cultural el puente (1).jpg";
-    const VIDEO_RECOPILACION_URL = "";
+    const VIDEO_URL_FIJO = "";
 
-    document.querySelectorAll("img.logo-el-puente").forEach((logoImg) => {
-      if (LOGO_URL) {
-        logoImg.src = LOGO_URL;
-        logoImg.style.display = "block";
-        logoImg.onerror = () => { logoImg.style.display = "none"; };
-      }
+    document.querySelectorAll("img.logo-el-puente").forEach((img) => {
+      if (!LOGO_URL) return;
+      img.src = LOGO_URL;
+      img.style.display = "block";
+      img.onerror = () => { img.style.display = "none"; };
     });
 
-    const botonesVista = document.querySelectorAll("nav button[data-vista]");
-    const vistas = document.querySelectorAll(".vista");
-    const imgEl = document.getElementById("foto-actual");
-    const vacioEl = document.getElementById("estado-vacio");
-    const epigrafeEl = document.getElementById("epigrafe-actual");
-    const videoEl = document.getElementById("video-anual");
+    const tabs = document.querySelectorAll(".tab-btn");
+    const paneles = document.querySelectorAll(".panel");
+    const videoEl = document.getElementById("reproductor-anual");
+    if (VIDEO_URL_FIJO) videoEl.src = VIDEO_URL_FIJO;
 
-    if (VIDEO_RECOPILACION_URL) {
-      videoEl.src = VIDEO_RECOPILACION_URL;
+    function irAPanel(nombre) {
+      paneles.forEach((p) => p.classList.toggle("activo", p.id === "panel-" + nombre));
+      tabs.forEach((b) => b.classList.toggle("activa", b.dataset.panel === nombre));
+      if (nombre !== "video" && !videoEl.paused) videoEl.pause();
     }
 
-    let fotos = [];
-    let indiceActual = 0;
-    let carruselPausado = false;
+    tabs.forEach((btn) => btn.addEventListener("click", () => irAPanel(btn.dataset.panel)));
 
-    function cambiarVista(nombre) {
-      vistas.forEach((v) => v.classList.toggle("activa", v.id === "vista-" + nombre));
-      botonesVista.forEach((b) => {
-        const esActiva = b.dataset.vista === nombre;
-        b.classList.toggle("activo", esActiva);
-        b.classList.toggle("sec", !esActiva);
-      });
-      if (nombre !== "video" && !videoEl.paused) {
-        videoEl.pause();
-      }
-    }
+    const fotos = [];
+    let idxActual = 0;
+    let pausado = false;
 
-    botonesVista.forEach((btn) => {
-      btn.addEventListener("click", () => cambiarVista(btn.dataset.vista));
-    });
+    const imgProy = document.getElementById("img-proyeccion");
+    const msgVacio = document.getElementById("msg-vacio");
+    const pieProy = document.getElementById("pie-proyeccion");
 
-    function mostrarFoto(idx) {
+    function renderFoto(i) {
       if (!fotos.length) {
-        imgEl.style.display = "none";
-        vacioEl.style.display = "block";
-        epigrafeEl.textContent = "";
+        imgProy.style.display = "none";
+        msgVacio.style.display = "block";
+        pieProy.textContent = "";
         return;
       }
-      indiceActual = ((idx % fotos.length) + fotos.length) % fotos.length;
-      const item = fotos[indiceActual];
-      imgEl.src = item.url;
-      imgEl.style.display = "block";
-      vacioEl.style.display = "none";
-      epigrafeEl.textContent = item.autor ? `Enviado por: ${item.autor}` : "";
+      idxActual = ((i % fotos.length) + fotos.length) % fotos.length;
+      const actual = fotos[idxActual];
+      imgProy.src = actual.dataUrl;
+      imgProy.style.display = "block";
+      msgVacio.style.display = "none";
+      pieProy.textContent = actual.autor ? actual.autor : "";
     }
 
     setInterval(() => {
-      if (!carruselPausado && fotos.length > 1 && document.getElementById("vista-carrusel").classList.contains("activa")) {
-        mostrarFoto(indiceActual + 1);
+      if (!pausado && fotos.length > 1 && document.getElementById("panel-proyeccion").classList.contains("activo")) {
+        renderFoto(idxActual + 1);
       }
     }, 5000);
 
-    document.getElementById("btn-anterior").addEventListener("click", () => mostrarFoto(indiceActual - 1));
-    document.getElementById("btn-siguiente").addEventListener("click", () => mostrarFoto(indiceActual + 1));
+    document.getElementById("btn-prev").addEventListener("click", () => renderFoto(idxActual - 1));
+    document.getElementById("btn-next").addEventListener("click", () => renderFoto(idxActual + 1));
 
-    const btnPausa = document.getElementById("btn-pausa-carrusel");
-    btnPausa.addEventListener("click", () => {
-      carruselPausado = !carruselPausado;
-      btnPausa.textContent = carruselPausado ? "Reanudar carrusel" : "Pausar carrusel";
+    const btnAuto = document.getElementById("btn-toggle-auto");
+    btnAuto.addEventListener("click", () => {
+      pausado = !pausado;
+      btnAuto.textContent = pausado ? "Reanudar carrusel" : "Pausar carrusel";
     });
 
-    function alternarPantallaCompleta(elemento) {
-      if (!elemento) return;
-      if (!document.fullscreenElement && elemento.requestFullscreen) {
-        elemento.requestFullscreen().catch(() => {});
+    function pantallaCompleta(el) {
+      if (!el) return;
+      if (!document.fullscreenElement && el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
       } else if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
     }
 
-    document.getElementById("btn-fullscreen-carrusel").addEventListener("click", () => {
-      alternarPantallaCompleta(document.getElementById("escenario-carrusel"));
+    document.getElementById("btn-fs-carrusel").addEventListener("click", () => {
+      pantallaCompleta(document.getElementById("marco-carrusel"));
+    });
+    document.getElementById("btn-fs-video").addEventListener("click", () => {
+      pantallaCompleta(document.getElementById("marco-video"));
     });
 
-    document.getElementById("btn-fullscreen-video").addEventListener("click", () => {
-      alternarPantallaCompleta(document.getElementById("escenario-video"));
-    });
-
-    document.getElementById("form-foto").addEventListener("submit", (e) => {
+    document.getElementById("form-subir-foto").addEventListener("submit", (e) => {
       e.preventDefault();
-      const autor = document.getElementById("autor-foto").value.trim();
-      const fileInput = document.getElementById("archivo-foto");
-      const archivo = fileInput.files && fileInput.files[0];
+      const autor = document.getElementById("nombre-visitante").value.trim();
+      const inputFoto = document.getElementById("foto-visitante");
+      const archivo = inputFoto.files && inputFoto.files[0];
       if (!archivo) return;
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        fotos.push({ autor, url: reader.result });
-        indiceActual = fotos.length - 1;
-        mostrarFoto(indiceActual);
-        document.getElementById("mensaje-subida").textContent = "Foto agregada. Cambiá a 'Carrusel (Proyector)' para verla.";
-        fileInput.value = "";
+      const lector = new FileReader();
+      lector.onload = () => {
+        fotos.push({ autor, dataUrl: lector.result });
+        renderFoto(fotos.length - 1);
+        document.getElementById("msg-subir").textContent = "¡Listo! La foto ya quedó cargada en el carrusel.";
+        inputFoto.value = "";
       };
-      reader.readAsDataURL(archivo);
+      lector.readAsDataURL(archivo);
     });
 
-    document.getElementById("archivo-video").addEventListener("change", (e) => {
+    document.getElementById("input-video-anual").addEventListener("change", (e) => {
       const archivo = e.target.files && e.target.files[0];
       if (!archivo) return;
       videoEl.src = URL.createObjectURL(archivo);
