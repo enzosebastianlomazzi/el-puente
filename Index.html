@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Cultural El Puente — Cierre de Año Talleres de Infancias</title>
+  <meta name="theme-color" content="#1f6f78" />
+  <style>
+    :root {
+      --primario: #1f6f78;
+      --primario-oscuro: #144950;
+      --acento: #f6b93b;
+      --coral: #e55934;
+      --fondo: #f7f9fb;
+      --card: #ffffff;
+      --texto: #1e293b;
+      --suave: #526071;
+      --borde: #dce5ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primario-oscuro), var(--primario));
+      color: #fff;
+      padding: 24px 16px;
+      border-bottom: 5px solid var(--acento);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .badge {
+      display: inline-block;
+      background: var(--acento);
+      color: #16202a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; }
+    .sub { margin: 0; opacity: 0.95; font-size: 1rem; }
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    button, input, select, textarea { font: inherit; }
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 14px;
+      background: var(--acento);
+      color: #16202a;
+      font-weight: 700;
+    }
+    button.chip {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+      font-weight: 600;
+    }
+    button.chip.activa {
+      background: #fff;
+      color: var(--primario-oscuro);
+      border-color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 820px) {
+      .grid-2 { grid-template-columns: 1.2fr 0.8fr; }
+      .grid-talleres { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(20, 73, 80, 0.04);
+    }
+    h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--primario-oscuro); }
+    .cronograma-item {
+      border-left: 4px solid var(--coral);
+      background: #fffaf7;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .hora {
+      font-weight: 800;
+      color: var(--coral);
+      font-size: 0.92rem;
+    }
+    .taller-card {
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fbfcfd;
+    }
+    .taller-meta {
+      font-size: 0.85rem;
+      color: var(--suave);
+      margin-top: 6px;
+    }
+    .info-lista {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .info-lista li { margin-bottom: 8px; }
+    .muro-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .saludo-item {
+      background: #f4f8fa;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .saludo-autor { font-weight: 700; color: var(--primario-oscuro); font-size: 0.92rem; }
+    .form-saludo {
+      display: grid;
+      gap: 8px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .nota-peque {
+      font-size: 0.82rem;
+      color: var(--suave);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="badge">CIERRE DE AÑO · TALLERES DE LAS INFANCIAS</span>
+      <h1>Centro Cultural El Puente</h1>
+      <p class="sub">Muestra anual, encuentros y celebración con las familias y los talleres de las infancias</p>
+      <div class="filtros" id="filtros-bloque">
+        <button type="button" class="chip activa" data-filtro="todos">Todos los bloques</button>
+        <button type="button" class="chip" data-filtro="apertura">Apertura y juegos</button>
+        <button type="button" class="chip" data-filtro="muestra">Muestras en escena</button>
+        <button type="button" class="chip" data-filtro="cierre">Cierre y brindis</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid" style="gap: 18px;">
+    <div class="grid grid-2">
+      <section class="card">
+        <h2>Cronograma del cierre</h2>
+        <input id="buscar-actividad" type="text" placeholder="Buscar taller, horario o actividad..." style="margin-bottom: 12px;" />
+        <div id="cronograma-lista"></div>
+      </section>
+
+      <section class="card">
+        <h2>Guía para familias</h2>
+        <ul class="info-lista">
+          <li><strong>Horario y encuentro:</strong> Llegá unos minutos antes del inicio para ubicar a los chicos con su taller y su profe.</li>
+          <li><strong>Espacios y circulación:</strong> Respetemos las zonas de espera y los pasillos de ingreso/egreso durante las presentaciones.</li>
+          <li><strong>Acompañar desde el cuidado:</strong> Celebramos los procesos de cada niña y niño sin exigencias ni competencias.</li>
+          <li><strong>Merienda / encuentro:</strong> Consultá en la entrada del centro cultural por el puesto de bebidas o merienda compartida.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Talleres de las infancias participantes</h2>
+      <div id="talleres-lista" class="grid grid-talleres"></div>
+    </section>
+
+    <section class="card">
+      <h2>Muro de saludos para el cierre</h2>
+      <div id="muro-saludos" class="muro-lista"></div>
+      <form id="form-saludo" class="form-saludo">
+        <input id="saludo-nombre" type="text" placeholder="Tu nombre o familia (ej: Familia de Mateo — Taller de Música)" maxlength="60" required />
+        <textarea id="saludo-texto" rows="2" placeholder="Dejá un mensaje lindo para los chicos, profes y compañeros..." maxlength="240" required></textarea>
+        <div>
+          <button type="submit">Publicar saludo</button>
+        </div>
+      </form>
+      <p class="nota-peque">Los saludos quedan guardados en este dispositivo (si querés que se vean en tiempo real en todos los celulares, podemos conectarlo a una base compartida).</p>
+    </section>
+  </main>
+
+  <script>
+    const CRONOGRAMA = [
+      {
+        hora: "17:00",
+        bloque: "apertura",
+        titulo: "Bienvenida, recepción de familias y juegos libres",
+        detalle: "Encuentro en el patio y recorrida por los trabajos expuestos de las infancias."
+      },
+      {
+        hora: "17:45",
+        bloque: "muestra",
+        titulo: "Primera ronda de muestras: Música, Ritmo y Juego Corporal",
+        detalle: "Presentaciones cortas y participativas de los grupos de infancias."
+      },
+      {
+        hora: "18:45",
+        bloque: "muestra",
+        titulo: "Segunda ronda: Teatro, Narración y Artes Visuales",
+        detalle: "Escenas breves, historias creadas en el año y recorrido por las producciones."
+      },
+      {
+        hora: "19:45",
+        bloque: "cierre",
+        titulo: "Canción final colectiva, agradecimientos y cierre compartido",
+        detalle: "Despedida del año con todas las infancias, docentes y familias de El Puente."
+      }
+    ];
+
+    const TALLERES = [
+      {
+        nombre: "Taller de Música e Infancias",
+        descripcion: "Canciones, juegos rítmicos, percusión y exploración sonora grupal.",
+        edades: "Infancias de 5 a 11 años",
+        espacio: "Sala / Patio Principal"
+      },
+      {
+        nombre: "Taller de Teatro y Expresión",
+        descripcion: "Improvisación, personajes, juego dramático y escenas creadas en grupo.",
+        edades: "Infancias de 6 a 12 años",
+        espacio: "Escenario / Salón"
+      },
+      {
+        nombre: "Taller de Plástica y Arte",
+        descripcion: "Color, collage, pintura y objetos creados durante todo el año.",
+        edades: "Todas las infancias",
+        espacio: "Sector de Muestras"
+      },
+      {
+        nombre: "Juego, Movimiento y Encuentro",
+        descripcion: "Dinámicas cooperativas, rondas y celebración compartida con familias.",
+        edades: "Infancias y familias",
+        espacio: "Patio de El Puente"
+      }
+    ];
+
+    const cronogramaEl = document.getElementById("cronograma-lista");
+    const talleresEl = document.getElementById("talleres-lista");
+    const buscarEl = document.getElementById("buscar-actividad");
+    const filtrosEl = document.getElementById("filtros-bloque");
+    const muroEl = document.getElementById("muro-saludos");
+    const formSaludo = document.getElementById("form-saludo");
+
+    let filtroActual = "todos";
+
+    function renderCronograma() {
+      const q = (buscarEl.value || "").trim().toLowerCase();
+      cronogramaEl.innerHTML = "";
+      const items = CRONOGRAMA.filter((item) => {
+        const pasaBloque = filtroActual === "todos" || item.bloque === filtroActual;
+        const pasaTexto = !q || item.titulo.toLowerCase().includes(q) || item.detalle.toLowerCase().includes(q) || item.hora.includes(q);
+        return pasaBloque && pasaTexto;
+      });
+
+      if (!items.length) {
+        cronogramaEl.innerHTML = "<p class='nota-peque'>No hay actividades que coincidan con ese filtro.</p>";
+        return;
+      }
+
+      items.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "cronograma-item";
+        div.innerHTML = `<div class="hora">${item.hora} hs</div><strong>${item.titulo}</strong><div class="taller-meta">${item.detalle}</div>`;
+        cronogramaEl.appendChild(div);
+      });
+    }
+
+    function renderTalleres() {
+      talleresEl.innerHTML = "";
+      TALLERES.forEach((t) => {
+        const div = document.createElement("div");
+        div.className = "taller-card";
+        div.innerHTML = `<strong>${t.nombre}</strong><p style="margin:6px 0 0;">${t.descripcion}</p><div class="taller-meta">${t.edades} · ${t.espacio}</div>`;
+        talleresEl.appendChild(div);
+      });
+    }
+
+    const STORAGE_KEY = "el_puente_saludos_infancias_v1";
+    function cargarSaludos() {
+      try {
+        const guardados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (Array.isArray(guardados) && guardados.length) return guardados;
+      } catch (e) {}
+      return [
+        { autor: "Equipo de El Puente", texto: "¡Qué hermoso año compartiendo juegos, música y creaciones con las infancias y sus familias!" }
+      ];
+    }
+
+    function renderSaludos(lista) {
+      muroEl.innerHTML = "";
+      lista.forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "saludo-item";
+        const autor = document.createElement("div");
+        autor.className = "saludo-autor";
+        autor.textContent = s.autor;
+        const texto = document.createElement("div");
+        texto.textContent = s.texto;
+        div.appendChild(autor);
+        div.appendChild(texto);
+        muroEl.appendChild(div);
+      });
+    }
+
+    filtrosEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filtro]");
+      if (!btn) return;
+      filtroActual = btn.dataset.filtro;
+      filtrosEl.querySelectorAll("button").forEach((b) => b.classList.toggle("activa", b === btn));
+      renderCronograma();
+    });
+
+    buscarEl.addEventListener("input", renderCronograma);
+
+    let saludos = cargarSaludos();
+    formSaludo.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const autorInput = document.getElementById("saludo-nombre");
+      const textoInput = document.getElementById("saludo-texto");
+      const autor = autorInput.value.trim();
+      const texto = textoInput.value.trim();
+      if (!autor || !texto) return;
+      saludos.push({ autor, texto });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saludos)); } catch (err) {}
+      renderSaludos(saludos);
+      textoInput.value = "";
+      muroEl.scrollTop = muroEl.scrollHeight;
+    });
+
+    renderCronograma();
+    renderTalleres();
+    renderSaludos(saludos);
+  </script>
+</body>
+</html>
