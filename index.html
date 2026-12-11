@@ -74,89 +74,56 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 14px 18px 54px;
     }
 
-    /* DOS CARRILES SEPARADOS SIN SUPERPOSICIÓN */
-    .rejilla-doble {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      align-items: center;
-      justify-items: center;
-      padding: 12px 18px 54px;
-    }
-
-    .slot-foto {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-      height: 100%;
-      max-height: 68dvh;
+    /* TARJETAS EN DESFILE CONTINUO PEGADAS UNA DETRÁS DE OTRA */
+    .tarjeta-cinta {
+      position: absolute;
+      top: 14px;
+      bottom: 54px;
+      width: min(56%, 560px);
+      left: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      overflow: hidden;
-      border-radius: 14px;
+      gap: 10px;
+      will-change: transform;
     }
 
-    #slot-a {
-      z-index: 1;
-    }
-
-    #slot-b {
-      z-index: 2;
-    }
-
-    @keyframes aparecerSuave {
+    @keyframes cruzarDeDerechaAIzquierda {
       0% {
-        opacity: 0;
-        transform: scale(0.92);
+        transform: translateX(185%);
       }
       100% {
-        opacity: 1;
-        transform: scale(1);
+        transform: translateX(-115%);
       }
     }
 
-    @keyframes desaparecerSuave {
-      0% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.95);
-      }
+    .correr-cinta {
+      animation: cruzarDeDerechaAIzquierda var(--duracion-cinta, 10000ms) linear forwards;
     }
 
-    .anim-entrar {
-      animation: aparecerSuave 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .pausada .correr-cinta {
+      animation-play-state: paused;
     }
 
-    .anim-salir {
-      animation: desaparecerSuave 0.35s ease-in forwards;
-    }
-
-    .imagen-slot {
+    .imagen-principal {
       max-width: 100%;
-      max-height: 56dvh;
+      max-height: 62dvh;
       object-fit: contain;
       border-radius: 12px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
     .titulo-obra {
-      padding: 5px 16px;
+      padding: 6px 18px;
       border-radius: 999px;
       background: #ffbe0b;
       color: #11131a;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 1rem;
       letter-spacing: 0.01em;
       max-width: 100%;
       overflow: hidden;
@@ -174,6 +141,7 @@
       font-size: 1.05rem;
       line-height: 1.5;
       max-width: 460px;
+      z-index: 5;
     }
 
     /* LOGO ABAJO A LA IZQUIERDA SIN CAJA GRIS */
@@ -322,54 +290,49 @@
       }
 
       .marco-arte {
-        width: 95vw;
-        height: 58dvh;
-        min-height: 360px;
+        width: 96vw;
+        height: 70dvh;
+        min-height: 420px;
         padding: 10px;
         border-radius: 22px;
       }
 
       .paspartu {
-        padding: 6px;
+        padding: 5px;
         border-radius: 14px;
       }
 
       .pantalla-foto {
-        padding: 8px;
+        padding: 10px 10px 46px;
       }
 
-      .rejilla-doble {
-        grid-template-columns: 1fr;
-        grid-template-rows: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        padding: 6px 8px 44px;
+      .tarjeta-cinta {
+        top: 10px;
+        bottom: 46px;
+        width: 82%;
       }
 
-      .slot-foto {
-        max-height: 22dvh;
-        gap: 4px;
-      }
-
-      .imagen-slot {
-        max-height: 15dvh;
+      .imagen-principal {
+        max-width: 100%;
+        max-height: 44dvh;
       }
 
       .titulo-obra {
-        font-size: 0.78rem;
-        padding: 3px 10px;
+        font-size: 0.88rem;
+        padding: 5px 14px;
       }
 
       .qr-flotante {
         top: 6px;
         right: 6px;
-        width: 66px;
+        width: 64px;
         padding: 4px;
         border-radius: 10px;
       }
 
       .qr-flotante img {
-        width: 54px;
-        height: 54px;
+        width: 52px;
+        height: 52px;
         margin: 0 auto 2px;
       }
 
@@ -380,8 +343,8 @@
       .logo-sello {
         left: 8px;
         bottom: 8px;
-        width: 88px;
-        max-height: 38px;
+        width: 84px;
+        max-height: 36px;
       }
 
       .aviso-inicial {
@@ -393,7 +356,7 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
-        width: 95vw;
+        width: 96vw;
       }
 
       #ir-subir {
@@ -422,20 +385,10 @@
 
           <div id="aviso-vacio" class="aviso-inicial">
             Muestra de trabajos de las infancias · Centro Cultural El Puente<br />
-            Escaneá el QR o tocá <strong>Subir foto</strong> para agregar imágenes al carrusel de cada 10 segundos.
+            Escaneá el QR o tocá <strong>Subir foto</strong> para agregar imágenes al desfile de 10 segundos.
           </div>
 
-          <div id="rejilla-doble" class="rejilla-doble ocultar">
-            <div id="slot-a" class="slot-foto">
-              <img id="img-a" class="imagen-slot" alt="Trabajo de las infancias 1" />
-              <div id="etiq-a" class="titulo-obra"></div>
-            </div>
-
-            <div id="slot-b" class="slot-foto">
-              <img id="img-b" class="imagen-slot" alt="Trabajo de las infancias 2" />
-              <div id="etiq-b" class="titulo-obra"></div>
-            </div>
-          </div>
+          <div id="pista-cinta" style="position:absolute; inset:0; overflow:hidden;"></div>
 
           <img
             class="logo-sello"
@@ -449,8 +402,7 @@
 
     <div class="barra-inferior">
       <button type="button" id="ir-subir">Subir foto</button>
-      <button type="button" id="borrar-a" class="peligro ocultar">Borrar foto 1</button>
-      <button type="button" id="borrar-b" class="peligro ocultar">Borrar foto 2</button>
+      <button type="button" id="borrar-foto" class="peligro ocultar">Borrar foto</button>
       <button type="button" id="toggle-sonido" class="oscuro">Sonido: ON</button>
       <button type="button" id="toggle-pausa" class="oscuro">Pausa (10s)</button>
       <button type="button" id="pasar-ya" class="oscuro">Siguiente</button>
@@ -475,8 +427,8 @@
   <script>
     const DB_URL = "https://el-puente-muestra-default-rtdb.firebaseio.com";
     const RUTA_FOTOS = `${DB_URL}/muestra_puente/fotos.json`;
-    const MS_POR_FOTO = 10000;
-    const DESFASE_B = 5000;
+    const DURACION_CRUCE_MS = 10000;
+    const INTERVALO_SIGUIENTE_MS = 5200;
     const CLAVE_MODERADOR = "puente";
 
     const miDispositivoId = (() => {
@@ -491,61 +443,41 @@
 
     let esModerador = localStorage.getItem("elpuente_mod") === "1";
     let items = [];
-    let idxA = 0;
-    let idxB = 1;
+    let indiceCursor = 0;
+    let itemEnfocado = null;
     let pausado = false;
     let sonidoOn = true;
     let audioContexto = null;
     let ultimoConteo = 0;
-    const timersSlot = { A: null, B: null };
 
+    document.getElementById("pista-cinta").style.setProperty("--duracion-cinta", `${DURACION_CRUCE_MS}ms`);
     document.getElementById("qr-codigo").src =
       "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
       encodeURIComponent(window.location.href);
 
     const btnMod = document.getElementById("toggle-mod");
-    const btnBorrarA = document.getElementById("borrar-a");
-    const btnBorrarB = document.getElementById("borrar-b");
+    const btnBorrar = document.getElementById("borrar-foto");
     const avisoVacio = document.getElementById("aviso-vacio");
-    const rejillaDoble = document.getElementById("rejilla-doble");
-    const slotA = document.getElementById("slot-a");
-    const slotB = document.getElementById("slot-b");
-    const imgA = document.getElementById("img-a");
-    const imgB = document.getElementById("img-b");
-    const etiqA = document.getElementById("etiq-a");
-    const etiqB = document.getElementById("etiq-b");
+    const pistaCinta = document.getElementById("pista-cinta");
+    const pantalla = document.getElementById("pantalla");
 
     function puedeBorrarItem(dato) {
       if (!dato) return false;
       return esModerador || (dato.creadorId && dato.creadorId === miDispositivoId);
     }
 
-    function actualizarBotonesBorrar() {
-      if (!items.length) {
-        btnBorrarA.classList.add("ocultar");
-        btnBorrarB.classList.add("ocultar");
-        return;
-      }
-      const itemA = items[idxA % items.length];
-      const itemB = items[idxB % items.length];
-
-      if (puedeBorrarItem(itemA)) {
-        btnBorrarA.classList.remove("ocultar");
+    function actualizarVisibilidadBorrar() {
+      if (items.length > 0 && puedeBorrarItem(itemEnfocado)) {
+        btnBorrar.classList.remove("ocultar");
       } else {
-        btnBorrarA.classList.add("ocultar");
-      }
-
-      if (items.length > 1 && puedeBorrarItem(itemB)) {
-        btnBorrarB.classList.remove("ocultar");
-      } else {
-        btnBorrarB.classList.add("ocultar");
+        btnBorrar.classList.add("ocultar");
       }
     }
 
     function refrescarEstadoModerador() {
       btnMod.textContent = esModerador ? "Moderador: ON" : "Moderador: OFF";
       btnMod.classList.toggle("activo-mod", esModerador);
-      actualizarBotonesBorrar();
+      actualizarVisibilidadBorrar();
     }
 
     btnMod.addEventListener("click", () => {
@@ -593,75 +525,48 @@
       } catch (e) {}
     }
 
-    function pintarSlot(cual, indice, animar = true) {
-      if (!items.length) return;
-      const pos = ((indice % items.length) + items.length) % items.length;
-      const dato = items[pos];
+    function lanzarFotoEnCinta(dato, conSonido = false) {
+      if (!dato) return;
+      avisoVacio.classList.add("ocultar");
+      itemEnfocado = dato;
+      actualizarVisibilidadBorrar();
 
-      const elSlot = cual === "A" ? slotA : slotB;
-      const elImg = cual === "A" ? imgA : imgB;
-      const elEtiq = cual === "A" ? etiqA : etiqB;
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "tarjeta-cinta correr-cinta";
+      tarjeta.dataset.id = dato.id || "";
 
-      if (timersSlot[cual]) {
-        clearTimeout(timersSlot[cual]);
-        timersSlot[cual] = null;
-      }
+      const img = document.createElement("img");
+      img.className = "imagen-principal";
+      img.src = dato.url;
+      img.alt = dato.autor || "Trabajo de las infancias";
 
-      if (cual === "A") {
-        idxA = pos;
-      } else {
-        idxB = pos;
-      }
+      const etiq = document.createElement("div");
+      etiq.className = "titulo-obra";
+      etiq.textContent = dato.autor || "";
 
-      if (!animar) {
-        elSlot.classList.remove("ocultar", "anim-entrar", "anim-salir");
-        elImg.src = dato.url;
-        elEtiq.textContent = dato.autor || "";
-        actualizarBotonesBorrar();
-        return;
-      }
+      tarjeta.appendChild(img);
+      tarjeta.appendChild(etiq);
+      pistaCinta.appendChild(tarjeta);
 
-      elSlot.classList.remove("ocultar", "anim-entrar", "anim-salir");
-      void elSlot.offsetWidth;
-      elSlot.classList.add("anim-salir");
+      if (conSonido) tocarSonidoAlegre();
 
-      timersSlot[cual] = setTimeout(() => {
-        elImg.src = dato.url;
-        elEtiq.textContent = dato.autor || "";
-        elSlot.classList.remove("anim-salir", "anim-entrar");
-        void elSlot.offsetWidth;
-        elSlot.classList.add("anim-entrar");
-        actualizarBotonesBorrar();
-        tocarSonidoAlegre();
-      }, 320);
+      tarjeta.addEventListener("animationend", () => {
+        tarjeta.remove();
+      });
     }
 
-    function renderizarDoble(animar = true) {
+    function avanzarCinta(conSonido = false) {
       if (!items.length) {
-        rejillaDoble.classList.add("ocultar");
+        pistaCinta.innerHTML = "";
+        itemEnfocado = null;
         avisoVacio.classList.remove("ocultar");
-        actualizarBotonesBorrar();
+        actualizarVisibilidadBorrar();
         return;
       }
-
-      avisoVacio.classList.add("ocultar");
-      rejillaDoble.classList.remove("ocultar");
-
-      idxA = ((idxA % items.length) + items.length) % items.length;
-      if (items.length === 1) {
-        slotA.classList.remove("ocultar");
-        slotB.classList.add("ocultar");
-        pintarSlot("A", idxA, animar);
-      } else {
-        slotA.classList.remove("ocultar");
-        slotB.classList.remove("ocultar");
-        if (idxB % items.length === idxA) {
-          idxB = (idxA + 1) % items.length;
-        }
-        pintarSlot("A", idxA, animar);
-        pintarSlot("B", idxB, animar);
-      }
-      actualizarBotonesBorrar();
+      indiceCursor = indiceCursor % items.length;
+      const dato = items[indiceCursor];
+      indiceCursor = (indiceCursor + 1) % items.length;
+      lanzarFotoEnCinta(dato, conSonido);
     }
 
     async function sincronizarFotos() {
@@ -676,30 +581,27 @@
           : [];
 
         const huboNueva = nuevaLista.length > ultimoConteo && ultimoConteo > 0;
-        const idA = items[idxA]?.id;
-        const idB = items[idxB]?.id;
+        const estabaVacioAntes = items.length === 0;
         items = nuevaLista;
 
         if (!items.length) {
-          idxA = 0;
-          idxB = 1;
           ultimoConteo = 0;
-          renderizarDoble(false);
+          pistaCinta.innerHTML = "";
+          itemEnfocado = null;
+          avisoVacio.classList.remove("ocultar");
+          actualizarVisibilidadBorrar();
           return;
         }
 
         if (huboNueva) {
-          idxA = items.length - 1;
-          idxB = items.length > 1 ? items.length - 2 : idxA;
           ultimoConteo = items.length;
-          renderizarDoble(true);
+          lanzarFotoEnCinta(items[items.length - 1], true);
         } else {
           ultimoConteo = items.length;
-          const posA = items.findIndex((x) => x.id === idA);
-          const posB = items.findIndex((x) => x.id === idB);
-          idxA = posA >= 0 ? posA : idxA % items.length;
-          idxB = posB >= 0 ? posB : (idxA + 1) % items.length;
-          renderizarDoble(false);
+          if (estabaVacioAntes && !pistaCinta.children.length) {
+            avisoVacio.classList.add("ocultar");
+            avanzarCinta(false);
+          }
         }
       } catch (e) {}
     }
@@ -733,69 +635,49 @@
       });
     }
 
-    async function borrarEnIndice(indice) {
-      const objetivo = items[indice];
-      if (!objetivo || !puedeBorrarItem(objetivo)) return;
-      if (!confirm("¿Querés borrar esta foto del carrusel?")) return;
+    btnBorrar.addEventListener("click", async () => {
+      if (!itemEnfocado || !puedeBorrarItem(itemEnfocado)) return;
+      if (!confirm("¿Querés borrar esta foto de la muestra?")) return;
 
+      const idBorrar = itemEnfocado.id;
       try {
-        if (objetivo.id) {
-          await fetch(`${DB_URL}/muestra_puente/fotos/${objetivo.id}.json`, {
+        if (idBorrar) {
+          await fetch(`${DB_URL}/muestra_puente/fotos/${idBorrar}.json`, {
             method: "DELETE"
           });
         }
-        items.splice(indice, 1);
+        items = items.filter((x) => x.id !== idBorrar);
         ultimoConteo = items.length;
+        Array.from(pistaCinta.children).forEach((el) => {
+          if (el.dataset.id === idBorrar) el.remove();
+        });
+        itemEnfocado = items[0] || null;
         if (!items.length) {
-          idxA = 0;
-          idxB = 1;
-        } else {
-          idxA = idxA % items.length;
-          idxB = (idxA + 1) % items.length;
+          avisoVacio.classList.remove("ocultar");
         }
-        renderizarDoble(true);
+        actualizarVisibilidadBorrar();
       } catch (e) {
         alert("No se pudo borrar la foto. Revisá la conexión.");
       }
-    }
-
-    btnBorrarA.addEventListener("click", () => borrarEnIndice(idxA));
-    btnBorrarB.addEventListener("click", () => borrarEnIndice(idxB));
+    });
 
     setInterval(() => {
-      if (!pausado && items.length > 1) {
-        let sigA = (idxA + 1) % items.length;
-        if (items.length > 2 && sigA === idxB) {
-          sigA = (sigA + 1) % items.length;
-        }
-        pintarSlot("A", sigA, true);
+      if (!pausado && items.length > 0) {
+        avanzarCinta(false);
       }
-    }, MS_POR_FOTO);
-
-    setTimeout(() => {
-      setInterval(() => {
-        if (!pausado && items.length > 1) {
-          let sigB = (idxB + 1) % items.length;
-          if (items.length > 2 && sigB === idxA) {
-            sigB = (sigB + 1) % items.length;
-          }
-          pintarSlot("B", sigB, true);
-        }
-      }, MS_POR_FOTO);
-    }, DESFASE_B);
+    }, INTERVALO_SIGUIENTE_MS);
 
     setInterval(sincronizarFotos, 3000);
 
     document.getElementById("pasar-ya").addEventListener("click", () => {
       if (!items.length) return;
-      idxA = (idxA + 1) % items.length;
-      idxB = items.length > 1 ? (idxA + 1) % items.length : idxA;
-      renderizarDoble(true);
+      avanzarCinta(false);
     });
 
     const btnPausa = document.getElementById("toggle-pausa");
     btnPausa.addEventListener("click", () => {
       pausado = !pausado;
+      pantalla.classList.toggle("pausada", pausado);
       btnPausa.textContent = pausado ? "Reanudar (10s)" : "Pausa (10s)";
     });
 
@@ -849,11 +731,10 @@
         });
         const creado = await res.json();
 
-        items.push({ id: creado?.name || String(Date.now()), ...nuevoObjeto });
+        const itemCreado = { id: creado?.name || String(Date.now()), ...nuevoObjeto };
+        items.push(itemCreado);
         ultimoConteo = items.length;
-        idxA = items.length - 1;
-        idxB = items.length > 1 ? items.length - 2 : idxA;
-        renderizarDoble(true);
+        lanzarFotoEnCinta(itemCreado, true);
         cajon.classList.remove("abierto");
         e.target.reset();
       } catch (err) {
@@ -865,7 +746,11 @@
     });
 
     refrescarEstadoModerador();
-    sincronizarFotos();
+    sincronizarFotos().then(() => {
+      if (items.length > 0 && !pistaCinta.children.length) {
+        avanzarCinta(false);
+      }
+    });
   </script>
 </body>
 </html>
