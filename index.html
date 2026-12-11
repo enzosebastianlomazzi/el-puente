@@ -336,8 +336,8 @@
 
       .marco-arte {
         width: 96vw;
-        height: 70dvh;
-        min-height: 420px;
+        height: 68dvh;
+        min-height: 410px;
         padding: 10px;
         border-radius: 22px;
       }
@@ -424,7 +424,7 @@
       <div class="paspartu">
         <div id="pantalla" class="pantalla-foto">
           <div id="caja-qr" class="qr-flotante">
-            <img id="qr-codigo" alt="Código QR para subir foto" />
+            <img id="qr-codigo" alt="Código QR para subir foto" crossorigin="anonymous" />
             <span>¡Escaneá y subí tu foto!</span>
           </div>
 
@@ -452,6 +452,7 @@
       <button type="button" id="toggle-pausa" class="oscuro">Pausa (10s)</button>
       <button type="button" id="pasar-ya" class="oscuro">Siguiente</button>
       <button type="button" id="toggle-qr" class="oscuro">QR</button>
+      <button type="button" id="descargar-qr" class="oscuro">Descargar QR</button>
       <button type="button" id="toggle-mod" class="oscuro">Moderador: OFF</button>
       <button type="button" id="ir-pantalla-completa" class="oscuro">Pantalla completa</button>
     </div>
@@ -506,6 +507,10 @@
     let ultimoConteo = 0;
     let archivoSeleccionado = null;
 
+    const urlQRAlta =
+      "https://api.qrserver.com/v1/create-qr-code/?size=720x720&data=" +
+      encodeURIComponent(window.location.href);
+
     document.getElementById("pista-cinta").style.setProperty("--duracion-cinta", `${DURACION_CRUCE_MS}ms`);
     document.getElementById("qr-codigo").src =
       "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
@@ -550,6 +555,46 @@
       lblGaleria.classList.add("elegido");
       lblCamara.classList.remove("elegido");
       estadoArchivo.textContent = `Archivo seleccionado: ${file.name}`;
+    });
+
+    document.getElementById("descargar-qr").addEventListener("click", () => {
+      const imgQR = new Image();
+      imgQR.crossOrigin = "anonymous";
+      imgQR.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 820;
+          canvas.height = 920;
+          const ctx = canvas.getContext("2d");
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.drawImage(imgQR, 50, 40, 720, 720);
+
+          ctx.fillStyle = "#11131a";
+          ctx.font = "bold 30px system-ui, -apple-system, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("El Puente — Escaneá y subí tu foto", canvas.width / 2, 825);
+
+          ctx.font = "600 22px system-ui, -apple-system, sans-serif";
+          ctx.fillStyle = "#475569";
+          ctx.fillText(window.location.href, canvas.width / 2, 870);
+
+          const enlace = document.createElement("a");
+          enlace.href = canvas.toDataURL("image/png");
+          enlace.download = "qr-el-puente.png";
+          document.body.appendChild(enlace);
+          enlace.click();
+          enlace.remove();
+        } catch (err) {
+          window.open(urlQRAlta, "_blank", "noopener");
+        }
+      };
+      imgQR.onerror = () => {
+        window.open(urlQRAlta, "_blank", "noopener");
+      };
+      imgQR.src = urlQRAlta;
     });
 
     function puedeBorrarItem(dato) {
