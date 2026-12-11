@@ -525,6 +525,27 @@
       } catch (e) {}
     }
 
+    function anunciarFoto(dato) {
+      if (!sonidoOn || !dato) return;
+      tocarSonidoAlegre();
+
+      if (!("speechSynthesis" in window) || !dato.autor) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const locucion = new SpeechSynthesisUtterance(dato.autor);
+        locucion.lang = "es-AR";
+        locucion.rate = 1.0;
+        locucion.pitch = 1.05;
+
+        setTimeout(() => {
+          if (sonidoOn) {
+            window.speechSynthesis.speak(locucion);
+          }
+        }, 320);
+      } catch (e) {}
+    }
+
     function lanzarFotoEnCinta(dato, conSonido = false) {
       if (!dato) return;
       avisoVacio.classList.add("ocultar");
@@ -548,7 +569,7 @@
       tarjeta.appendChild(etiq);
       pistaCinta.appendChild(tarjeta);
 
-      if (conSonido) tocarSonidoAlegre();
+      if (conSonido) anunciarFoto(dato);
 
       tarjeta.addEventListener("animationend", () => {
         tarjeta.remove();
@@ -663,7 +684,7 @@
 
     setInterval(() => {
       if (!pausado && items.length > 0) {
-        avanzarCinta(false);
+        avanzarCinta(true);
       }
     }, INTERVALO_SIGUIENTE_MS);
 
@@ -671,7 +692,7 @@
 
     document.getElementById("pasar-ya").addEventListener("click", () => {
       if (!items.length) return;
-      avanzarCinta(false);
+      avanzarCinta(true);
     });
 
     const btnPausa = document.getElementById("toggle-pausa");
@@ -685,6 +706,9 @@
     btnSonido.addEventListener("click", () => {
       sonidoOn = !sonidoOn;
       btnSonido.textContent = sonidoOn ? "Sonido: ON" : "Sonido: OFF";
+      if (!sonidoOn && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       if (sonidoOn) tocarSonidoAlegre();
     });
 
@@ -748,7 +772,7 @@
     refrescarEstadoModerador();
     sincronizarFotos().then(() => {
       if (items.length > 0 && !pistaCinta.children.length) {
-        avanzarCinta(false);
+        avanzarCinta(true);
       }
     });
   </script>
