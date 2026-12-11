@@ -249,7 +249,7 @@
 
     .ficha-subir {
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       background: #171c2b;
       border: 3px solid #ffbe0b;
       border-radius: 20px;
@@ -264,15 +264,60 @@
       color: #ffbe0b;
     }
 
-    input[type="text"],
-    input[type="file"] {
+    input[type="text"] {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: #0b0e17;
       color: #ffffff;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
+    }
+
+    .input-oculto {
+      display: none;
+    }
+
+    .opciones-origen {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .btn-origen {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: #1c2233;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 190, 11, 0.55);
+      line-height: 1.25;
+    }
+
+    .btn-origen.camara {
+      background: #232c42;
+    }
+
+    .btn-origen.elegido {
+      background: #06d6a0;
+      color: #091015;
+      border-color: #06d6a0;
+    }
+
+    .estado-archivo {
+      font-size: 0.85rem;
+      color: #d6deeb;
+      background: #0b0e17;
+      border-radius: 10px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      word-break: break-word;
     }
 
     .fila-botones {
@@ -416,7 +461,17 @@
     <form id="form-cargar" class="ficha-subir">
       <h2>Sumar foto a la muestra</h2>
       <input id="campo-autor" type="text" placeholder="Nombre, grupo o taller" maxlength="70" required />
-      <input id="campo-archivo" type="file" accept="image/*" capture="environment" required />
+
+      <div class="opciones-origen">
+        <label id="lbl-camara" for="campo-camara" class="btn-origen camara">Sacar foto</label>
+        <label id="lbl-galeria" for="campo-galeria" class="btn-origen">Seleccionar archivo</label>
+      </div>
+
+      <input id="campo-camara" class="input-oculto" type="file" accept="image/*" capture="environment" />
+      <input id="campo-galeria" class="input-oculto" type="file" accept="image/*" />
+
+      <div id="estado-archivo" class="estado-archivo">Elegí "Sacar foto" o "Seleccionar archivo" de la galería</div>
+
       <div class="fila-botones">
         <button type="button" id="cerrar-cajon" class="oscuro">Cancelar</button>
         <button type="submit" id="btn-proyectar">Proyectar</button>
@@ -449,6 +504,7 @@
     let sonidoOn = true;
     let audioContexto = null;
     let ultimoConteo = 0;
+    let archivoSeleccionado = null;
 
     document.getElementById("pista-cinta").style.setProperty("--duracion-cinta", `${DURACION_CRUCE_MS}ms`);
     document.getElementById("qr-codigo").src =
@@ -460,6 +516,41 @@
     const avisoVacio = document.getElementById("aviso-vacio");
     const pistaCinta = document.getElementById("pista-cinta");
     const pantalla = document.getElementById("pantalla");
+
+    const campoCamara = document.getElementById("campo-camara");
+    const campoGaleria = document.getElementById("campo-galeria");
+    const lblCamara = document.getElementById("lbl-camara");
+    const lblGaleria = document.getElementById("lbl-galeria");
+    const estadoArchivo = document.getElementById("estado-archivo");
+
+    function resetearSelectorArchivo() {
+      archivoSeleccionado = null;
+      campoCamara.value = "";
+      campoGaleria.value = "";
+      lblCamara.classList.remove("elegido");
+      lblGaleria.classList.remove("elegido");
+      estadoArchivo.textContent = 'Elegí "Sacar foto" o "Seleccionar archivo" de la galería';
+    }
+
+    campoCamara.addEventListener("change", () => {
+      const file = campoCamara.files[0];
+      if (!file) return;
+      campoGaleria.value = "";
+      archivoSeleccionado = file;
+      lblCamara.classList.add("elegido");
+      lblGaleria.classList.remove("elegido");
+      estadoArchivo.textContent = `Foto desde cámara: ${file.name}`;
+    });
+
+    campoGaleria.addEventListener("change", () => {
+      const file = campoGaleria.files[0];
+      if (!file) return;
+      campoCamara.value = "";
+      archivoSeleccionado = file;
+      lblGaleria.classList.add("elegido");
+      lblCamara.classList.remove("elegido");
+      estadoArchivo.textContent = `Archivo seleccionado: ${file.name}`;
+    });
 
     function puedeBorrarItem(dato) {
       if (!dato) return false;
@@ -726,15 +817,25 @@
     });
 
     const cajon = document.getElementById("cajon-subir");
-    document.getElementById("ir-subir").addEventListener("click", () => cajon.classList.add("abierto"));
-    document.getElementById("cerrar-cajon").addEventListener("click", () => cajon.classList.remove("abierto"));
+    document.getElementById("ir-subir").addEventListener("click", () => {
+      resetearSelectorArchivo();
+      cajon.classList.add("abierto");
+    });
+    document.getElementById("cerrar-cajon").addEventListener("click", () => {
+      resetearSelectorArchivo();
+      cajon.classList.remove("abierto");
+    });
 
     document.getElementById("form-cargar").addEventListener("submit", async (e) => {
       e.preventDefault();
       const autor = document.getElementById("campo-autor").value.trim();
-      const file = document.getElementById("campo-archivo").files[0];
+      const file = archivoSeleccionado || campoCamara.files[0] || campoGaleria.files[0];
       const btnProyectar = document.getElementById("btn-proyectar");
-      if (!file) return;
+
+      if (!file) {
+        alert('Primero tocá "Sacar foto" o "Seleccionar archivo" para elegir una imagen.');
+        return;
+      }
 
       btnProyectar.disabled = true;
       btnProyectar.textContent = "Subiendo...";
@@ -761,6 +862,7 @@
         lanzarFotoEnCinta(itemCreado, true);
         cajon.classList.remove("abierto");
         e.target.reset();
+        resetearSelectorArchivo();
       } catch (err) {
         alert("Hubo un problema al subir la foto. Probá con otra imagen.");
       } finally {
